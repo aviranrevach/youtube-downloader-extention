@@ -88,14 +88,17 @@ function observeNavigation(): void {
 function init(): void {
   if (window.location.pathname !== '/watch') return;
 
-  // Wait for the player controls to be present
-  const observer = new MutationObserver(() => {
+  // Poll for the player controls — YouTube renders them lazily
+  let attempts = 0;
+  const interval = setInterval(() => {
+    attempts++;
     if (document.querySelector('.ytp-right-controls')) {
-      observer.disconnect();
+      clearInterval(interval);
       injectSaveButton();
+    } else if (attempts > 40) {
+      clearInterval(interval); // Give up after 20 seconds
     }
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
+  }, 500);
 
   observeNavigation();
 }
