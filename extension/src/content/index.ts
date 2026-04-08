@@ -88,17 +88,12 @@ function observeNavigation(): void {
 function init(): void {
   if (window.location.pathname !== '/watch') return;
 
-  // Poll for the player controls — YouTube renders them lazily
-  let attempts = 0;
-  const interval = setInterval(() => {
-    attempts++;
-    if (document.querySelector('.ytp-right-controls')) {
-      clearInterval(interval);
+  // Poll continuously — YouTube re-renders the player and removes injected elements
+  setInterval(() => {
+    if (window.location.pathname === '/watch') {
       injectSaveButton();
-    } else if (attempts > 40) {
-      clearInterval(interval); // Give up after 20 seconds
     }
-  }, 500);
+  }, 1000);
 
   observeNavigation();
 }
