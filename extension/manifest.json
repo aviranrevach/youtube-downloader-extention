@@ -3,7 +3,7 @@
   "name": "YT Downloader",
   "version": "1.0.0",
   "description": "Download YouTube videos, extract audio, and snap frames.",
-  "permissions": ["storage", "nativeMessaging"],
+  "permissions": ["storage", "nativeMessaging", "tabs"],
   "host_permissions": ["https://www.youtube.com/*"],
   "background": {
     "service_worker": "dist/background/service-worker.js",

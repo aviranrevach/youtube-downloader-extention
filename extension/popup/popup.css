@@ -1,0 +1,52 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #1a1a2e; color: #f1f1f1; font-family: 'Roboto', sans-serif; font-size: 13px; width: 280px; }
+#app { padding: 0; }
+
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; background: #16213e;
+  border-bottom: 1px solid #2a3a6e;
+}
+.logo { color: #e94560; font-weight: 700; font-size: 14px; }
+.settings-btn { background: none; border: none; color: #888; font-size: 16px; cursor: pointer; }
+.settings-btn:hover { color: #f1f1f1; }
+
+.section { padding: 12px 14px; border-bottom: 1px solid #2a2a2a; }
+.section-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: #888; margin-bottom: 8px; }
+
+.row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
+.video-title { font-size: 12px; color: #ccc; margin-bottom: 8px; line-height: 1.4; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 4px; border: none;
+  cursor: pointer; font-size: 11px; font-weight: 500;
+}
+.btn--primary { background: #e94560; color: #fff; }
+.btn--secondary { background: #333; color: #ddd; }
+.btn--snap { background: #f39c12; color: #000; width: 100%; justify-content: center; margin-top: 8px; }
+.btn--sm { padding: 4px 8px; font-size: 10px; }
+.btn:hover { opacity: 0.85; }
+
+.select {
+  flex: 1; background: #333; color: #ddd; border: 1px solid #555;
+  border-radius: 4px; padding: 4px 6px; font-size: 11px;
+}
+.input {
+  flex: 1; background: #222; color: #ccc; border: 1px solid #444;
+  border-radius: 4px; padding: 4px 6px; font-size: 11px;
+}
+
+.muted { color: #666; font-size: 11px; }
+.status { font-size: 11px; color: #888; margin-top: 4px; }
+
+.mark-list { margin-bottom: 8px; display: flex; flex-direction: column; gap: 3px; }
+.mark-item { font-size: 11px; color: #f39c12; font-family: monospace; }
+
+.recent-list { display: flex; flex-direction: column; gap: 5px; }
+.recent-item { display: flex; align-items: center; gap: 6px; }
+.recent-dot { width: 6px; height: 6px; background: #4caf50; border-radius: 50%; flex-shrink: 0; }
+.recent-name { font-size: 10px; color: #888; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.field span { font-size: 11px; color: #aaa; }

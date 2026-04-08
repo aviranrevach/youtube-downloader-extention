@@ -30,7 +30,7 @@ const builds = [
   {
     ...common,
     entryPoints: ['extension/src/popup/popup.ts'],
-    outfile: 'extension/dist/popup/popup.js',
+    outfile: 'extension/popup/popup.js',
     format: 'iife',
   },
 ];
