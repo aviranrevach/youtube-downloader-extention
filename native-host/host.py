@@ -60,6 +60,8 @@ def dispatch(msg: dict) -> dict:
         elif action == 'open_folder_picker':
             path = open_folder_picker(msg.get('defaultPath', ''))
             return {'success': True, 'data': {'path': path}}
+        elif action == 'ping':
+            return {'success': True, 'data': 'pong'}
         else:
             return {'success': False, 'error': f'Unknown action: {action}'}
     except Exception as exc:

@@ -155,3 +155,26 @@ async function handleMessage(message: ExtMessage): Promise<unknown> {
       return { success: false, error: `Unknown message type: ${message.type}` };
   }
 }
+
+// Check native host availability on startup and store result
+async function checkNativeHostAvailable(): Promise<void> {
+  try {
+    const port = chrome.runtime.connectNative(NATIVE_HOST);
+    port.onMessage.addListener(() => {
+      port.disconnect();
+      chrome.storage.local.set({ nativeHostAvailable: true });
+    });
+    port.onDisconnect.addListener(() => {
+      const available = !chrome.runtime.lastError;
+      chrome.storage.local.set({ nativeHostAvailable: available });
+    });
+    // Send a harmless ping — if host is running, it'll respond
+    // If not, onDisconnect fires immediately with lastError
+    port.postMessage({ action: 'ping' });
+  } catch {
+    chrome.storage.local.set({ nativeHostAvailable: false });
+  }
+}
+
+chrome.runtime.onInstalled.addListener(checkNativeHostAvailable);
+chrome.runtime.onStartup.addListener(checkNativeHostAvailable);
