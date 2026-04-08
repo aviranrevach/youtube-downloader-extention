@@ -22,14 +22,15 @@ function getCurrentTimestamp(): number {
 // Expose helpers for use by child modules
 export { getCurrentVideoUrl, getCurrentVideoTitle, getCurrentTimestamp };
 
-function injectSaveButton(): void {
-  if (document.getElementById(BUTTON_ID)) return;
+let buttonObserver: MutationObserver | null = null;
 
-  // YouTube's right controls container
+function injectSaveButton(): void {
   const rightControls = document.querySelector('.ytp-right-controls');
   if (!rightControls) return;
 
-  const ccButton = rightControls.querySelector('.ytp-subtitles-button');
+  // Already there — nothing to do
+  if (document.getElementById(BUTTON_ID)) return;
+
   const btn = document.createElement('button');
   btn.id = BUTTON_ID;
   btn.className = 'ytdl-save-btn ytp-button';
@@ -40,15 +41,24 @@ function injectSaveButton(): void {
       <path d="M5 20h14v-2H5v2z"/>
     </svg>
   `;
-
   btn.addEventListener('click', () => togglePanel());
 
-  // Insert before the CC button, or at the start of right controls
+  const ccButton = rightControls.querySelector('.ytp-subtitles-button');
   if (ccButton) {
     rightControls.insertBefore(btn, ccButton);
   } else {
     rightControls.prepend(btn);
   }
+
+  // Watch for YouTube removing our button and re-inject immediately
+  buttonObserver?.disconnect();
+  buttonObserver = new MutationObserver(() => {
+    if (!document.getElementById(BUTTON_ID)) {
+      const rc = document.querySelector('.ytp-right-controls');
+      if (rc) injectSaveButton();
+    }
+  });
+  buttonObserver.observe(rightControls, { childList: true, subtree: true });
 }
 
 let panelVisible = false;
