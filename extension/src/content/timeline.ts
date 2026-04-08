@@ -2,18 +2,23 @@ import type { PanelContext } from './panel.js';
 import { getMarkedFrames } from '../shared/storage.js';
 
 let activeMarkers: HTMLElement[] = [];
+let storageListener: ((changes: { [key: string]: chrome.storage.StorageChange }, area: string) => void) | null = null;
 
 export function initTimeline(_ctx: PanelContext): void {
   renderMarkers();
-  // Re-render when storage changes (e.g. after marking)
-  chrome.storage.onChanged.addListener((_changes, area) => {
+  storageListener = (_changes, area) => {
     if (area === 'local') renderMarkers();
-  });
+  };
+  chrome.storage.onChanged.addListener(storageListener);
 }
 
 export function destroyTimeline(): void {
   activeMarkers.forEach(m => m.remove());
   activeMarkers = [];
+  if (storageListener) {
+    chrome.storage.onChanged.removeListener(storageListener);
+    storageListener = null;
+  }
 }
 
 async function renderMarkers(): Promise<void> {

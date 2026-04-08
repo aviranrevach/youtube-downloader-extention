@@ -40,7 +40,4 @@ if (isWatch) {
     .catch((err) => { console.error(err); process.exit(1); });
 } else {
   Promise.all(builds.map(b => esbuild.build(b))).catch(() => process.exit(1));
-  // Copy CSS files that esbuild doesn't handle
-  fs.mkdirSync('extension/dist/content', { recursive: true });
-  fs.copyFileSync('extension/src/content/panel.css', 'extension/dist/content/panel.css');
 }

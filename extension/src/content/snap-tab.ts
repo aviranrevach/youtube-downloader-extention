@@ -7,18 +7,28 @@ import { showToast } from './panel.js';
 let container: HTMLElement | null = null;
 let ctx: PanelContext | null = null;
 let dropdownOpen = false;
+let storageListener: ((changes: { [key: string]: chrome.storage.StorageChange }, area: string) => void) | null = null;
+let clickOutsideListener: ((e: MouseEvent) => void) | null = null;
 
 export function initSnapTab(el: HTMLElement, panelCtx: PanelContext): void {
   container = el;
   ctx = panelCtx;
   render();
-  // Update mark count when storage changes
-  chrome.storage.onChanged.addListener((_changes, area) => {
+  storageListener = (_changes, area) => {
     if (area === 'local') updateMarkCount();
-  });
+  };
+  chrome.storage.onChanged.addListener(storageListener);
 }
 
 export function destroySnapTab(): void {
+  if (storageListener) {
+    chrome.storage.onChanged.removeListener(storageListener);
+    storageListener = null;
+  }
+  if (clickOutsideListener) {
+    document.removeEventListener('click', clickOutsideListener);
+    clickOutsideListener = null;
+  }
   container = null;
   ctx = null;
 }
@@ -117,12 +127,16 @@ function bindEvents(): void {
   });
 
   // Close dropdown on outside click
-  document.addEventListener('click', (e) => {
+  if (clickOutsideListener) {
+    document.removeEventListener('click', clickOutsideListener);
+  }
+  clickOutsideListener = (e: MouseEvent) => {
     if (!container?.contains(e.target as Node)) {
       dropdownOpen = false;
       dropdown?.classList.remove('ytdl-dropdown--open');
     }
-  });
+  };
+  document.addEventListener('click', clickOutsideListener);
 
   container.querySelectorAll<HTMLButtonElement>('.ytdl-format-toggle__btn').forEach(btn => {
     btn.addEventListener('click', () => {

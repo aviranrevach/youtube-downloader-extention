@@ -21,9 +21,10 @@ async function sendToNativeHost(command: NativeCommand): Promise<NativeResponse>
       resolve(response);
     });
     port.onDisconnect.addListener(() => {
-      if (chrome.runtime.lastError) {
-        resolve({ success: false, error: chrome.runtime.lastError.message ?? 'Native host disconnected' });
-      }
+      resolve({
+        success: false,
+        error: chrome.runtime.lastError?.message ?? 'Native host disconnected unexpectedly',
+      });
     });
     port.postMessage(command);
   });

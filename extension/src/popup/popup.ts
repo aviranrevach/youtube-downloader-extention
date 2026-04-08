@@ -1,6 +1,14 @@
 import type { ExtMessage, AppState, Settings, MarkedFrame, DownloadRecord } from '../shared/types.js';
 import { getSettings, saveSettings } from '../shared/storage.js';
 
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 async function getActiveYouTubeTab(): Promise<chrome.tabs.Tab | null> {
   const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
   const tab = tabs[0];
@@ -33,7 +41,7 @@ function renderRecentDownloads(records: DownloadRecord[]): void {
     return;
   }
   list.innerHTML = records.slice(0, 8).map(r =>
-    `<div class="recent-item"><div class="recent-dot"></div><div class="recent-name" title="${r.filename}">${r.filename}</div></div>`
+    `<div class="recent-item"><div class="recent-dot"></div><div class="recent-name" title="${escapeHtml(r.filename)}">${escapeHtml(r.filename)}</div></div>`
   ).join('');
 }
 

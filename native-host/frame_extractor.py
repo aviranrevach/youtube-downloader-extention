@@ -13,6 +13,19 @@ def _ffmpeg() -> str:
     return path
 
 
+def _get_stream_url(youtube_url: str) -> str:
+    """Get the direct video stream URL from yt-dlp for use with ffmpeg."""
+    import shutil
+    yt = shutil.which('yt-dlp')
+    if not yt:
+        raise RuntimeError('yt-dlp not found. Install with: pip install yt-dlp')
+    result = subprocess.run(
+        [yt, '--get-url', '-f', 'bestvideo', youtube_url],
+        capture_output=True, text=True, check=True
+    )
+    return result.stdout.strip()
+
+
 def format_timestamp(seconds: float, fmt: str) -> str:
     """Format seconds into a filename-safe timestamp string."""
     total = int(seconds)
@@ -51,10 +64,11 @@ def snap_frame(
     """Extract one frame at `timestamp` seconds and save it. Returns filename."""
     filename = build_filename(video_title, timestamp, ts_format, image_format)
     output_path = os.path.join(save_path, filename)
+    stream_url = _get_stream_url(url)
     subprocess.run(
         [
             _ffmpeg(), '-ss', str(timestamp),
-            '-i', url,
+            '-i', stream_url,
             '-frames:v', '1',
             '-q:v', '2',
             '-y', output_path,

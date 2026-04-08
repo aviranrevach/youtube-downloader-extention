@@ -6,6 +6,14 @@ import { showToast } from './panel.js';
 let container: HTMLElement | null = null;
 let ctx: PanelContext | null = null;
 
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export function initDownloadTab(el: HTMLElement, panelCtx: PanelContext): void {
   container = el;
   ctx = panelCtx;
@@ -62,7 +70,7 @@ async function loadFormats(): Promise<void> {
   if (formats.length === 0) return;
 
   select.innerHTML = formats.map(f =>
-    `<option value="${f.formatId}">${f.label || f.resolution} (${f.ext})</option>`
+    `<option value="${escapeHtml(f.formatId)}">${escapeHtml(f.label || f.resolution)} (${escapeHtml(f.ext)})</option>`
   ).join('');
 
   // Select the best 1080p option if available
