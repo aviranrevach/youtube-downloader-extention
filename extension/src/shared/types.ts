@@ -98,7 +98,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  defaultSavePath: '',
+  defaultSavePath: '~/Downloads',
   defaultQuality: '1080p',
   defaultImageFormat: 'png',
   defaultTimestampFormat: 'human',

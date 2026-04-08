@@ -61,6 +61,8 @@ def list_formats(url: str) -> list:
 def download_video(url: str, quality: str, save_path: str) -> str:
     """Download video, return the output filename."""
     selector = format_selector(quality)
+    save_path = os.path.expanduser(save_path or '~/Downloads')
+    os.makedirs(save_path, exist_ok=True)
     output_template = os.path.join(save_path, '%(title)s.%(ext)s')
     # Get the output filename first (dry run)
     result = subprocess.run(
@@ -84,6 +86,8 @@ def download_video(url: str, quality: str, save_path: str) -> str:
 
 def download_audio(url: str, save_path: str) -> str:
     """Download audio-only as MP3, return the output filename."""
+    save_path = os.path.expanduser(save_path or '~/Downloads')
+    os.makedirs(save_path, exist_ok=True)
     output_template = os.path.join(save_path, '%(title)s.%(ext)s')
     # Get the output filename first (dry run) — note: ext will be mp3 after conversion
     result = subprocess.run(
