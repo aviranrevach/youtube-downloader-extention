@@ -1,5 +1,10 @@
 const esbuild = require('esbuild');
+const fs = require('fs');
 const isWatch = process.argv.includes('--watch');
+
+// Always copy CSS on startup (watch mode included)
+fs.mkdirSync('extension/dist/content', { recursive: true });
+fs.copyFileSync('extension/src/content/panel.css', 'extension/dist/content/panel.css');
 
 const common = {
   bundle: true,
@@ -35,4 +40,7 @@ if (isWatch) {
     .catch((err) => { console.error(err); process.exit(1); });
 } else {
   Promise.all(builds.map(b => esbuild.build(b))).catch(() => process.exit(1));
+  // Copy CSS files that esbuild doesn't handle
+  fs.mkdirSync('extension/dist/content', { recursive: true });
+  fs.copyFileSync('extension/src/content/panel.css', 'extension/dist/content/panel.css');
 }
