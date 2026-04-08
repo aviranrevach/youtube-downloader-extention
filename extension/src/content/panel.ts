@@ -10,11 +10,6 @@ export interface PanelContext {
 
 const PANEL_ID = 'ytdl-panel';
 
-function getInsertionPoint(): Element | null {
-  // Insert below the video player, above comments
-  return document.querySelector('#below') ?? document.querySelector('#secondary');
-}
-
 export function initPanel(ctx: PanelContext): void {
   destroyPanel();
 
@@ -29,9 +24,16 @@ export function initPanel(ctx: PanelContext): void {
     <div class="ytdl-tab-content" id="ytdl-download-content"></div>
   `;
 
-  const insertionPoint = getInsertionPoint();
-  if (!insertionPoint) return;
-  insertionPoint.insertAdjacentElement('beforebegin', panel);
+  // Insert at the top of #below (below video, above description/comments)
+  const below = document.querySelector('#below');
+  if (below) {
+    below.prepend(panel);
+  } else {
+    // Fallback: insert after the video player
+    const player = document.querySelector('#player') ?? document.querySelector('ytd-watch-flexy');
+    if (!player) return;
+    player.insertAdjacentElement('afterend', panel);
+  }
 
   // Tab switching
   panel.querySelectorAll<HTMLElement>('.ytdl-tab').forEach(tab => {
