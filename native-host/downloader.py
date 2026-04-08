@@ -9,15 +9,15 @@ from typing import Any
 
 def _ytdlp() -> str:
     """Return path to yt-dlp binary, raising if not found."""
-    path = shutil.which('yt-dlp')
-    if not path:
+    path = shutil.which('yt-dlp') or '/usr/local/bin/yt-dlp'
+    if not os.path.exists(path):
         raise RuntimeError('yt-dlp not found. Install with: pip install yt-dlp')
     return path
 
 
 def _base_args() -> list:
-    """Common yt-dlp args: use Chrome cookies to bypass 403s."""
-    return ['--cookies-from-browser', 'chrome']
+    """Common yt-dlp args."""
+    return ['--remote-components', 'ejs:github']
 
 
 def format_selector(quality: str) -> str:
