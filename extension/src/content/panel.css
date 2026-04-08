@@ -156,7 +156,7 @@ select.ytdl-select {
   box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   animation: ytdl-slide-in 0.2s ease;
 }
-.ytdl-toast--error { border-left-color: #e94560; }
+.ytdl-toast--error { border-left-color: #e94560; background: #2a1010; color: #ff8080; }
 @keyframes ytdl-slide-in {
   from { transform: translateX(120%); opacity: 0; }
   to   { transform: translateX(0);   opacity: 1; }

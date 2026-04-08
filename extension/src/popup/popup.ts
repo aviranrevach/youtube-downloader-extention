@@ -124,22 +124,31 @@ function bindEvents(tab: chrome.tabs.Tab | null, settings: Settings): void {
       type: 'DOWNLOAD_VIDEO',
       payload: { url: tab.url, quality, savePath: settings.defaultSavePath },
     } as ExtMessage);
-    status.textContent = response?.success
-      ? `✓ ${(response.data as { filename: string }).filename}`
-      : `Error: ${response?.error ?? 'Failed'}`;
+    if (response?.success) {
+      status.style.color = '#4caf50';
+      status.textContent = `✓ ${(response.data as { filename: string }).filename}`;
+    } else {
+      status.style.color = '#e94560';
+      status.textContent = `⚠ ${response?.error ?? 'Failed'}`;
+    }
   });
 
   // Download audio
   document.getElementById('dl-audio')?.addEventListener('click', async () => {
     const status = document.getElementById('dl-status')!;
+    status.style.color = '#888';
     status.textContent = '⏳ Extracting audio…';
     const response = await chrome.runtime.sendMessage({
       type: 'DOWNLOAD_AUDIO',
       payload: { url: tab.url, savePath: settings.defaultSavePath },
     } as ExtMessage);
-    status.textContent = response?.success
-      ? `✓ ${(response.data as { filename: string }).filename}`
-      : `Error: ${response?.error ?? 'Failed'}`;
+    if (response?.success) {
+      status.style.color = '#4caf50';
+      status.textContent = `✓ ${(response.data as { filename: string }).filename}`;
+    } else {
+      status.style.color = '#e94560';
+      status.textContent = `⚠ ${response?.error ?? 'Failed'}`;
+    }
   });
 
   // Download all frames
