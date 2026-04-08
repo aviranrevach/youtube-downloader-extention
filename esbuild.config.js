@@ -31,7 +31,8 @@ const builds = [
 ];
 
 if (isWatch) {
-  Promise.all(builds.map(b => esbuild.context(b).then(ctx => ctx.watch())));
+  Promise.all(builds.map(b => esbuild.context(b).then(ctx => ctx.watch())))
+    .catch((err) => { console.error(err); process.exit(1); });
 } else {
   Promise.all(builds.map(b => esbuild.build(b))).catch(() => process.exit(1));
 }
