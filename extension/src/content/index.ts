@@ -43,12 +43,8 @@ function injectSaveButton(): void {
   `;
   btn.addEventListener('click', () => togglePanel());
 
-  const ccButton = rightControls.querySelector('.ytp-subtitles-button');
-  if (ccButton) {
-    rightControls.insertBefore(btn, ccButton);
-  } else {
-    rightControls.prepend(btn);
-  }
+  // Insert as first direct child of right controls
+  rightControls.prepend(btn);
 
   // Watch for YouTube removing our button and re-inject immediately
   buttonObserver?.disconnect();
