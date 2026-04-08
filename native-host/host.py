@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Chrome Native Messaging host for YT Downloader."""
 
+import os
+# Ensure user-installed binaries (yt-dlp) are on PATH
+os.environ['PATH'] = '/Users/aviranrevach/Library/Python/3.9/bin:' + os.environ.get('PATH', '')
+
 import json
 import struct
 import sys
