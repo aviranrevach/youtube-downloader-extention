@@ -15,6 +15,11 @@ def _ytdlp() -> str:
     return path
 
 
+def _base_args() -> list:
+    """Common yt-dlp args: use Chrome cookies to bypass 403s."""
+    return ['--cookies-from-browser', 'chrome']
+
+
 def format_selector(quality: str) -> str:
     """Convert a quality string to a yt-dlp format selector."""
     mapping = {
@@ -43,7 +48,7 @@ def parse_format(raw: dict) -> dict:
 def list_formats(url: str) -> list:
     """Return available formats for a YouTube URL."""
     result = subprocess.run(
-        [_ytdlp(), '--dump-json', '--no-download', url],
+        [_ytdlp()] + _base_args() + ['--dump-json', '--no-download', url],
         capture_output=True, text=True, check=True
     )
     info = json.loads(result.stdout)
@@ -66,15 +71,15 @@ def download_video(url: str, quality: str, save_path: str) -> str:
     output_template = os.path.join(save_path, '%(title)s.%(ext)s')
     # Get the output filename first (dry run)
     result = subprocess.run(
-        [_ytdlp(), '-f', selector, '--merge-output-format', 'mp4',
+        [_ytdlp()] + _base_args() + ['-f', selector, '--merge-output-format', 'mp4',
          '-o', output_template, '--print', 'filename', '--no-download', url],
         capture_output=True, text=True, check=True
     )
     predicted_filename = os.path.basename(result.stdout.strip())
     # Actually download
     subprocess.run(
-        [
-            _ytdlp(), '-f', selector,
+        [_ytdlp()] + _base_args() + [
+            '-f', selector,
             '--merge-output-format', 'mp4',
             '-o', output_template,
             url,
@@ -91,8 +96,8 @@ def download_audio(url: str, save_path: str) -> str:
     output_template = os.path.join(save_path, '%(title)s.%(ext)s')
     # Get the output filename first (dry run) — note: ext will be mp3 after conversion
     result = subprocess.run(
-        [
-            _ytdlp(), '-f', 'bestaudio',
+        [_ytdlp()] + _base_args() + [
+            '-f', 'bestaudio',
             '--extract-audio', '--audio-format', 'mp3',
             '-o', output_template,
             '--print', 'filename',
@@ -104,8 +109,8 @@ def download_audio(url: str, save_path: str) -> str:
     predicted_filename = os.path.basename(result.stdout.strip())
     # Actually download
     subprocess.run(
-        [
-            _ytdlp(), '-f', 'bestaudio',
+        [_ytdlp()] + _base_args() + [
+            '-f', 'bestaudio',
             '--extract-audio', '--audio-format', 'mp3',
             '-o', output_template,
             url,

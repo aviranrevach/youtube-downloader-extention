@@ -66,7 +66,9 @@ async function loadFormats(): Promise<void> {
 
   if (!response?.success) return;
 
-  const formats = (response.data as FormatInfo[]).filter(f => f.resolution && f.resolution !== 'audio only');
+  const formats = (response.data as FormatInfo[]).filter(f =>
+    f.resolution && f.resolution !== 'audio only' && f.ext !== 'mhtml'
+  );
   if (formats.length === 0) return;
 
   select.innerHTML = formats.map(f =>
